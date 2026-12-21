@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e58">
+  <title>ROBOCEP | Central de recursos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#inicio"><img src="logo.webp" alt=""><span><b>ROBOCEP</b><small>Colégio Estadual do Paraná</small></span></a>
+      <nav aria-label="Navegação principal"><a href="#inicio">Início</a><a href="#catalogo">Catálogo</a><button id="open-draft" class="draft-link">Meu rascunho <span id="count">0</span></button></nav>
+    </div>
+  </header>
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> CENTRAL DE RECURSOS</div>
+        <h1>Robótica em<br>movimento<span>.</span></h1>
+        <p>Encontre materiais, espaços e equipamentos para as atividades das equipes ROBOCEP.</p>
+        <a class="primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#8fc8ff" stroke-opacity=".19"/></pattern></defs>
+          <rect width="420" height="260" fill="url(#grid)"/>
+          <circle cx="211" cy="130" r="103" stroke="#96caff" stroke-opacity=".35" stroke-dasharray="4 6"/>
+          <path d="M52 130h42m232 0h42M211 12v20m0 197v20" stroke="#94c9ff" stroke-width="1.5"/>
+          <g stroke="#e7f4ff" stroke-width="2.3" stroke-linejoin="round">
+            <path d="M137 94l71-30 77 30v67l-77 35-71-35z" fill="#1d5688"/>
+            <path d="M137 94l71 31 77-31M208 125v71"/>
+            <path d="M154 88l54-23 60 24-60 25z" fill="#3677a9"/>
+            <path d="M173 79v-22l36-16 38 15v25l-38 17z" fill="#1d5688"/>
+            <path d="M173 57l36 16 38-17m-38 17v25"/>
+            <path d="M209 41V27m-8 0h16" stroke="#f9dc29"/>
+            <path d="M150 110l43 19v34l-43-19zM224 134l45-20v31l-45 22z" fill="#143c68"/>
+            <path d="M128 137l-13 6v32l24 11 12-7v-33l-12-8zM270 158l16-8 17 8v32l-18 9-15-8z" fill="#235b8d"/>
+            <path d="M115 143l24 12 12-9m-12 9v31m131-28 15 9 18-9m-18 9v32"/>
+          </g>
+          <g fill="#f9dc29"><circle cx="162" cy="131" r="5"/><circle cx="181" cy="139" r="5"/><circle cx="237" cy="143" r="4"/><circle cx="255" cy="135" r="4"/><circle cx="209" cy="25" r="4"/></g>
+          <g stroke="#a8d4ff" stroke-width="1.2"><path d="M62 65h50l20 19m160 5 19-24h42M66 209h56l20-18m157 4 18 15h38"/></g>
+        </svg>
+        <span class="art-label">ROBOCEP / LAB</span>
+      </div>
+    </section>
+    <section class="catalog" id="catalogo">
+      <div class="section-head"><div><div class="eyebrow dark"><i></i> ACERVO</div><h2>Catálogo de recursos</h2></div><p id="total"></p></div>
+      <div class="filters">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar recurso, categoria ou componente" aria-label="Buscar no catálogo"></label>
+        <div class="tabs" id="tabs" aria-label="Filtrar por área"></div>
+      </div>
+      <div id="results" class="results" aria-live="polite"></div>
+      <p id="empty" hidden>Nenhum recurso encontrado. Tente outra busca ou área.</p>
+    </section>
+  </main>
+  <footer><div>ROBOCEP <span>·</span> Central de recursos</div><a href="#inicio">Voltar ao início ↑</a></footer>
+  <dialog id="detail"><div class="dialog-inner"><button class="close" data-close aria-label="Fechar">×</button><div id="detail-content"></div></div></dialog>
+  <dialog id="draft"><div class="dialog-inner"><button class="close" data-close aria-label="Fechar">×</button><div class="eyebrow dark"><i></i> SOLICITAÇÃO</div><h2>Meu rascunho</h2><p>Prepare uma lista para compartilhar com a coordenação.</p><div id="draft-content"></div></div></dialog>
+</body>
+</html>
