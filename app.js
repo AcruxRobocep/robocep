@@ -7,11 +7,13 @@ const make = (tag, text, className) => {
   return element;
 };
 const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const resourceId = (item, index) => item.id || 'resource-' + String(index + 1).padStart(3, '0');
+const findResource = entry => entry.id ? CATALOG.find((item, index) => resourceId(item, index) === entry.id) : CATALOG[entry.index];
 let activeArea = 'Todas';
 let draftItems = [];
 try {
   const saved = JSON.parse(localStorage.getItem('robocep-draft') || '[]');
-  if (Array.isArray(saved)) draftItems = saved.filter(entry => Number.isInteger(entry.index) && CATALOG[entry.index] && Number.isInteger(entry.quantity) && entry.quantity > 0);
+  if (Array.isArray(saved)) draftItems = saved.filter(entry => findResource(entry) && Number.isInteger(entry.quantity) && entry.quantity > 0);
 } catch {}
 function saveDraft() {
   try { localStorage.setItem('robocep-draft', JSON.stringify(draftItems)); } catch {}
@@ -81,8 +83,9 @@ function showDetail(index) {
   const submit = make('button', 'Adicionar ao rascunho', 'action'); submit.type = 'submit'; form.append(submit);
   form.addEventListener('submit', event => {
     event.preventDefault();
+    if (!purpose.value.trim()) { purpose.focus(); return; }
     if (scheduled && end.value <= start.value) return;
-    draftItems.push({ index, quantity: Number(quantity.value), purpose: purpose.value.trim(), start: start?.value || '', end: end?.value || '' });
+    draftItems.push({ id: resourceId(item, index), index, quantity: Number(quantity.value), purpose: purpose.value.trim(), start: start?.value || '', end: end?.value || '' });
     saveDraft();
     $('#detail').close();
     showDraft();
@@ -104,7 +107,8 @@ function renderDraft() {
   draftItems.forEach((entry, position) => {
     const row = make('div', undefined, 'draft-row');
     const info = make('div');
-    info.append(make('strong', CATALOG[entry.index].name), make('small', 'Quantidade ' + entry.quantity + ' · ' + CATALOG[entry.index].area));
+    const resource = findResource(entry);
+    info.append(make('strong', resource.name), make('small', 'Quantidade ' + entry.quantity + ' · ' + resource.area));
     if (entry.start) info.append(make('small', entry.start.replace('T', ' ') + ' até ' + entry.end.replace('T', ' ')));
     info.append(make('small', entry.purpose || ''));
     const remove = make('button', 'Remover', 'action secondary');
@@ -116,7 +120,7 @@ function renderDraft() {
   exportButton.addEventListener('click', () => {
     const lines = ['ROBOCEP — Rascunho de solicitação', ''];
     draftItems.forEach((entry, i) => {
-      const item = CATALOG[entry.index];
+      const item = findResource(entry);
       lines.push((i + 1) + '. ' + item.name, 'Área: ' + item.area + ' / ' + item.category, 'Quantidade: ' + entry.quantity, 'Finalidade: ' + (entry.purpose || ''));
       if (entry.start) lines.push('Período: ' + entry.start.replace('T', ' ') + ' até ' + entry.end.replace('T', ' '));
       lines.push('');
@@ -125,7 +129,36 @@ function renderDraft() {
     const link = make('a'); link.href = url; link.download = 'solicitacao-robocep.txt'; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  const form = make('form');
+  const fields = {};
+  for (const [key, label, type] of [['name', 'Nome do solicitante', 'text'], ['team', 'Equipe', 'text'], ['email', 'E-mail', 'email']]) {
+    const wrapper = make('label', label);
+    const input = make('input'); input.type = type; input.required = true; input.maxLength = 150;
+    wrapper.append(input); form.append(wrapper); fields[key] = input;
+  }
+  const send = make('button', 'Baixar para enviar à gestão', 'action'); send.type = 'submit'; form.append(send);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (Object.values(fields).some(input => !input.value.trim())) return;
+    const created = new Date().toISOString();
+    const batch = draftItems.map((entry, index) => {
+      const item = findResource(entry);
+      return { id: newLocalId() + '-' + index, resourceId: resourceId(item, CATALOG.indexOf(item)), resourceName: item.name,
+        area: item.area, requester: fields.name.value.trim(), team: fields.team.value.trim(), email: fields.email.value.trim(),
+        quantity: entry.quantity, purpose: entry.purpose, start: entry.start, end: entry.end, status: 'Pendente', createdAt: created };
+    });
+    downloadFile('solicitacoes-robocep.json', JSON.stringify({ format: 'robocep-requests-v1', requests: batch }, null, 2), 'application/json');
+  });
+  content.append(form, make('p', 'Envie o arquivo baixado à gestão para análise. O catálogo funciona localmente.'));
   actions.append(exportButton); content.append(actions);
+}
+function newLocalId() {
+  return globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+}
+function downloadFile(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = make('a'); link.href = url; link.download = name; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 $('#search').addEventListener('input', renderCatalog);
 $('#open-draft').addEventListener('click', showDraft);

@@ -1,21 +1,31 @@
-# ROBOCEP — Central de recursos
+# ROBOCEP — catálogo e gestão local
 
-Site estático responsivo para consultar o catálogo de recursos do Colégio Estadual do Paraná.
+## Conteúdo
 
-## Arquivos
+- `index.html` abre o catálogo público.
+- `admin.html` abre o painel local de gestão.
+- `supabase.sql` cria as tabelas de recursos e solicitações no esquema `robocep`.
+- `catalogo-inicial.sql` insere os 104 recursos originais.
+- Os arquivos JavaScript, CSS e a imagem são usados pelas páginas.
 
-- `index.html` — página inicial
-- `style.css` — aparência e adaptação para celulares
-- `catalog.js` — catálogo extraído do esboço fornecido
-- `app.js` — busca, filtros, detalhes e rascunho de solicitação
-- `logo.webp` — imagem do esboço original
+## Banco de dados
 
-## Uso
+No editor SQL do Supabase, execute `supabase.sql` e depois `catalogo-inicial.sql`. Os arquivos criam e preenchem as tabelas. Nenhum deles foi executado em um projeto Supabase nesta entrega.
 
-Abra `index.html` no navegador. Para publicação como site estático, mantenha os arquivos juntos na raiz da pasta publicada. O projeto não exige etapa de compilação.
+## Uso local
 
-O rascunho fica no navegador utilizado e pode ser baixado como arquivo de texto. Ele não é enviado à coordenação.
+1. Abra `index.html`, escolha recursos e adicione-os ao rascunho.
+2. Informe nome, equipe e e-mail para baixar o arquivo JSON da solicitação. Compartilhe esse arquivo com a gestão pelo meio escolhido pela equipe.
+3. Abra `admin.html`. Na aba Solicitações, importe o JSON e aceite ou recuse os pedidos.
+4. Na aba Recursos, cadastre ou exclua itens. Na aba Arquivos, baixe `catalog.js` para substituir o catálogo publicado e `robocep-dados.sql` para atualizar os dados no banco.
+5. Baixe uma cópia de trabalho para guardar o estado da gestão. Os dados locais dependem do armazenamento do navegador utilizado.
 
-## Limitações desta entrega
+O SQL exportado atualiza os registros do painel e exclui os recursos marcados como excluídos localmente. Ele não busca alterações feitas diretamente no banco.
 
-Esta versão contém a interface e o catálogo. Login, cadastro de usuários, administração, aprovação de pedidos e banco de dados compartilhado ainda não estão implementados. Não há conexão com Supabase, GitHub ou Cloudflare Pages.
+## Publicação
+
+Publique juntos `index.html`, `style.css`, `app.js`, `catalog.js` e `logo.webp` como site estático no Cloudflare Pages. Mantenha os arquivos de gestão e SQL no pacote de trabalho.
+
+## Limites desta versão
+
+O painel e a troca de solicitações funcionam localmente por arquivos. Não há sincronização automática com o Supabase, envio direto de pedidos, contas de usuários, login ou permissões administrativas. O banco contém as tabelas de dados, sem um aplicativo conectado a elas.

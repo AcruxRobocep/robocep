@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROBOCEP | Gestão local</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="catalog.js" defer></script>
+  <script src="database.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="top-inner"><div class="brand"><img src="logo.webp" alt=""><span><b>ROBOCEP</b><small>Gestão local</small></span></div><a href="index.html">Voltar ao catálogo</a></div></header>
+  <main class="admin-main">
+    <div class="eyebrow dark"><i></i> GESTÃO</div>
+    <h1>Administração de recursos</h1>
+    <p class="admin-intro">Gerencie o catálogo e analise arquivos de solicitações neste navegador.</p>
+    <div class="notice-box">Painel local de trabalho. As alterações ficam neste navegador. Exporte os arquivos para compartilhar ou atualizar o site e o banco.</div>
+    <div class="tabs admin-tabs">
+      <button class="tab" data-tab="resources" aria-pressed="true">Recursos</button>
+      <button class="tab" data-tab="requests" aria-pressed="false">Solicitações <span id="pending-count"></span></button>
+      <button class="tab" data-tab="files" aria-pressed="false">Arquivos</button>
+    </div>
+    <p id="message" role="status"></p>
+    <section id="resources-panel">
+      <h2>Catálogo</h2>
+      <form id="resource-form" class="admin-form">
+        <h3>Novo recurso</h3>
+        <label>Área<select name="area" required><option>Material</option><option>Espaço</option><option>Equipamento</option><option>Serviços</option></select></label>
+        <label>Categoria<input name="category" maxlength="100" required placeholder="Ex. Arduino"></label>
+        <label>Grupo (opcional)<input name="group" maxlength="100" placeholder="Ex. Sensores"></label>
+        <label>Nome do recurso<input name="name" maxlength="150" required></label>
+        <button class="action">Cadastrar recurso</button>
+      </form>
+      <label class="search admin-search"><span aria-hidden="true">⌕</span><input id="resource-search" type="search" placeholder="Buscar recurso" aria-label="Buscar recurso"></label>
+      <div id="resource-list" class="admin-list"></div>
+    </section>
+    <section id="requests-panel" hidden>
+      <h2>Solicitações</h2>
+      <p>Importe o arquivo JSON baixado pelo solicitante.</p>
+      <label class="file-label">Importar solicitações<input id="request-file" type="file" accept=".json,application/json"></label>
+      <div id="request-list" class="admin-list"></div>
+    </section>
+    <section id="files-panel" hidden>
+      <h2>Arquivos de trabalho</h2>
+      <p>Exporte o catálogo para publicar as alterações. O arquivo SQL contém os dados deste painel para executar após o esquema inicial.</p>
+      <div class="actions"><button class="action" id="export-catalog">Baixar catalog.js</button><button class="action" id="export-sql">Baixar dados SQL</button><button class="action secondary" id="export-backup">Baixar cópia de trabalho</button></div>
+      <label class="file-label">Restaurar cópia de trabalho<input id="backup-file" type="file" accept=".json,application/json"></label>
+    </section>
+  </main>
+</body>
+</html>

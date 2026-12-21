@@ -1,0 +1,20 @@
+.admin-main{max-width:1000px}
+.admin-main h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.055em;line-height:1.05;margin:12px 0 6px;color:var(--navy)}
+.admin-intro,.admin-main section>p{color:var(--muted);line-height:1.5}
+.notice-box{padding:13px 16px;background:#fff3bf;border-radius:10px;color:#604900;font-size:14px;line-height:1.5}
+.admin-tabs{margin:24px 0 12px}
+#message{color:var(--blue);font-weight:650}
+.admin-form{background:white;border:1px solid var(--line);padding:18px;border-radius:13px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.admin-form h3{margin:0;grid-column:1/-1}
+.admin-form label,.file-label{font-size:14px;font-weight:650;color:var(--navy)}
+.admin-form input,.admin-form select,.file-label input{display:block;width:100%;border:1px solid #aabbd0;border-radius:8px;padding:9px;background:white;color:var(--navy);margin-top:5px}
+.admin-form button{justify-self:start}
+.admin-search{margin:20px 0}
+.admin-list{display:grid;gap:8px;margin-top:15px}
+.admin-row{background:white;border:1px solid var(--line);border-radius:10px;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-row small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.admin-row strong{overflow-wrap:anywhere}
+.admin-row .actions{margin:0}
+.danger{background:#fbe6e5;color:#852824}
+.file-label{display:block;margin:16px 0;max-width:480px}
+@media(max-width:650px){.admin-form{grid-template-columns:1fr}.admin-row{align-items:start;flex-direction:column}}
