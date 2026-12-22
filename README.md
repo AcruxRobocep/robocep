@@ -1,31 +1,21 @@
-# ROBOCEP — catálogo e gestão local
-
-## Conteúdo
-
-- `index.html` abre o catálogo público.
-- `admin.html` abre o painel local de gestão.
-- `supabase.sql` cria as tabelas de recursos e solicitações no esquema `robocep`.
-- `catalogo-inicial.sql` insere os 104 recursos originais.
-- Os arquivos JavaScript, CSS e a imagem são usados pelas páginas.
+# ROBOCEP
 
 ## Banco de dados
 
-No editor SQL do Supabase, execute `supabase.sql` e depois `catalogo-inicial.sql`. Os arquivos criam e preenchem as tabelas. Nenhum deles foi executado em um projeto Supabase nesta entrega.
+O arquivo `robocep-completo.sql` reúne a criação das tabelas e os 104 recursos iniciais. Execute-o no editor SQL do Supabase. O script pode ser executado novamente para atualizar os recursos iniciais com os valores do arquivo.
 
-## Uso local
+## Site e gestão local
 
-1. Abra `index.html`, escolha recursos e adicione-os ao rascunho.
-2. Informe nome, equipe e e-mail para baixar o arquivo JSON da solicitação. Compartilhe esse arquivo com a gestão pelo meio escolhido pela equipe.
-3. Abra `admin.html`. Na aba Solicitações, importe o JSON e aceite ou recuse os pedidos.
-4. Na aba Recursos, cadastre ou exclua itens. Na aba Arquivos, baixe `catalog.js` para substituir o catálogo publicado e `robocep-dados.sql` para atualizar os dados no banco.
-5. Baixe uma cópia de trabalho para guardar o estado da gestão. Os dados locais dependem do armazenamento do navegador utilizado.
+- `index.html` abre o catálogo público.
+- `admin.html` abre o painel local. Na aba Recursos é possível cadastrar e excluir itens. Na aba Solicitações é possível importar arquivos JSON e registrar a aprovação ou recusa.
+- Na aba Arquivos do painel, baixe `catalog.js` para atualizar o catálogo publicado ou um SQL com os dados da gestão para aplicar no banco.
 
-O SQL exportado atualiza os registros do painel e exclui os recursos marcados como excluídos localmente. Ele não busca alterações feitas diretamente no banco.
+Para preparar uma solicitação, adicione recursos ao rascunho no catálogo e baixe o JSON com os dados do solicitante. Compartilhe o arquivo com a gestão para importação.
 
-## Publicação
+## Publicação estática
 
-Publique juntos `index.html`, `style.css`, `app.js`, `catalog.js` e `logo.webp` como site estático no Cloudflare Pages. Mantenha os arquivos de gestão e SQL no pacote de trabalho.
+Publique `index.html`, `style.css`, `app.js`, `catalog.js` e `logo.webp` juntos. Os demais arquivos pertencem ao pacote de trabalho da gestão.
 
-## Limites desta versão
+## Limitações
 
-O painel e a troca de solicitações funcionam localmente por arquivos. Não há sincronização automática com o Supabase, envio direto de pedidos, contas de usuários, login ou permissões administrativas. O banco contém as tabelas de dados, sem um aplicativo conectado a elas.
+O site e o painel ainda trabalham com arquivos e armazenamento local. Não há conexão automática com o Supabase, cadastro de contas, login ou concessão de acesso administrativo. O SQL cria tabelas de recursos e solicitações, sem contas de usuários.
