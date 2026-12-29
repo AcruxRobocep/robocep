@@ -1,0 +1,14 @@
+{
+  "name": "robocep",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Central de recursos ROBOCEP com cadastro, login, pedidos e painel administrativo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

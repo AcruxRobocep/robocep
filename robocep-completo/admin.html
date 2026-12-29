@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102e58">
+  <meta name="robots" content="noindex">
+  <title>ROBOCEP | Painel administrativo</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="api.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="ROBOCEP, catálogo">
+        <img src="logo.webp" alt="">
+        <span><b>ROBOCEP</b><small>Painel administrativo</small></span>
+      </a>
+      <nav aria-label="Navegação do painel">
+        <span class="user-chip" id="admin-user" hidden></span>
+        <a class="draft-link" href="index.html">Ver catálogo</a>
+        <button class="nav-logout" id="logout" type="button" hidden>Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div id="admin-loading" class="page-loading" role="status">Carregando painel…</div>
+
+    <section id="forbidden" class="forbidden-card" aria-labelledby="forbidden-title" hidden>
+      <div class="eyebrow dark"><i></i> ACESSO RESTRITO</div>
+      <h1 id="forbidden-title">Área administrativa</h1>
+      <p>Esta página é exclusiva para administradores do ROBOCEP. Sua conta não tem permissão para acessá-la.</p>
+      <a class="action" href="index.html">Voltar ao catálogo</a>
+    </section>
+
+    <div id="admin-content" hidden>
+      <div class="eyebrow dark"><i></i> GESTÃO</div>
+      <h1>Painel administrativo</h1>
+      <p class="admin-intro">Acompanhe os pedidos, cadastre materiais e serviços, organize as categorias e defina quem pode administrar o ROBOCEP.</p>
+
+      <div class="stat-grid" aria-label="Resumo do painel">
+        <div class="stat-card"><small>Pedidos pendentes</small><strong id="stat-pending">0</strong></div>
+        <div class="stat-card"><small>Pedidos recebidos</small><strong id="stat-requests">0</strong></div>
+        <div class="stat-card"><small>Itens no catálogo</small><strong id="stat-resources">0</strong></div>
+        <div class="stat-card"><small>Usuários cadastrados</small><strong id="stat-users">0</strong></div>
+      </div>
+
+      <div class="tabs admin-tabs" role="tablist" aria-label="Seções do painel">
+        <button class="tab" id="tab-requests" type="button" role="tab" aria-selected="true" aria-controls="requests-panel" data-tab="requests">Pedidos <span id="pending-count"></span></button>
+        <button class="tab" id="tab-resources" type="button" role="tab" aria-selected="false" aria-controls="resources-panel" data-tab="resources" tabindex="-1">Materiais e serviços</button>
+        <button class="tab" id="tab-categories" type="button" role="tab" aria-selected="false" aria-controls="categories-panel" data-tab="categories" tabindex="-1">Categorias</button>
+        <button class="tab" id="tab-users" type="button" role="tab" aria-selected="false" aria-controls="users-panel" data-tab="users" tabindex="-1">Usuários</button>
+      </div>
+
+      <p id="message" class="admin-message" role="status" aria-live="polite"></p>
+
+      <section id="requests-panel" role="tabpanel" aria-labelledby="tab-requests">
+        <div class="panel-head">
+          <div>
+            <h2>Pedidos recebidos</h2>
+            <p>Estas são todas as solicitações enviadas pelos usuários cadastrados. A lista é atualizada automaticamente.</p>
+          </div>
+          <button class="action secondary" id="refresh-requests" type="button">Atualizar</button>
+        </div>
+        <label class="inline-filter">Mostrar
+          <select id="request-filter">
+            <option value="Todas">Todos os pedidos</option>
+            <option value="Pendente">Somente pendentes</option>
+            <option value="Aprovada">Somente aprovados</option>
+            <option value="Recusada">Somente recusados</option>
+          </select>
+        </label>
+        <div id="request-list" class="admin-list"></div>
+      </section>
+
+      <section id="resources-panel" role="tabpanel" aria-labelledby="tab-resources" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Materiais e serviços</h2>
+            <p>Crie, edite e exclua itens do catálogo. Em cada cadastro você pode adicionar ou remover quantos campos personalizados quiser.</p>
+          </div>
+        </div>
+
+        <form id="resource-form" class="admin-form" novalidate>
+          <h3 id="resource-form-title">Novo cadastro</h3>
+          <div class="form-grid">
+            <label>Área<select name="area" id="resource-area" required></select></label>
+            <label>Categoria<select name="categoryId" id="resource-category" required></select></label>
+            <label>Grupo (opcional)<input name="group" type="text" maxlength="100" placeholder="Ex.: Sensores"></label>
+            <label>Nome do item<input name="name" type="text" maxlength="150" required placeholder="Ex.: Arduino Uno"></label>
+          </div>
+
+          <fieldset class="custom-fieldset">
+            <legend>Campos personalizados</legend>
+            <p class="hint">Adicione quantos campos quiser. Dê um título a cada campo e, se desejar, informe o conteúdo.</p>
+            <div class="fieldset-actions">
+              <button class="action secondary" id="add-field" type="button">+ Adicionar campo</button>
+            </div>
+            <div id="custom-fields" class="custom-fields"></div>
+            <p id="custom-fields-empty" class="hint">Nenhum campo personalizado adicionado.</p>
+          </fieldset>
+
+          <p id="resource-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="action" id="save-resource" type="submit">Cadastrar item</button>
+            <button class="action secondary" id="cancel-edit" type="button" hidden>Cancelar edição</button>
+          </div>
+        </form>
+
+        <label class="search admin-search"><span aria-hidden="true">⌕</span><input id="resource-search" type="search" placeholder="Buscar item, categoria ou campo" aria-label="Buscar item"></label>
+        <div id="resource-list" class="admin-list"></div>
+      </section>
+
+      <section id="categories-panel" role="tabpanel" aria-labelledby="tab-categories" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Categorias de produtos</h2>
+            <p>Crie categorias para organizar os materiais, serviços, espaços e equipamentos. Ao excluir uma categoria com itens, eles são movidos para "Sem categoria".</p>
+          </div>
+        </div>
+
+        <form id="category-form" class="admin-form category-form" novalidate>
+          <h3>Nova categoria</h3>
+          <div class="form-grid">
+            <label>Nome da categoria<input name="name" type="text" maxlength="100" required placeholder="Ex.: Impressão 3D"></label>
+            <label>Área<select name="area" id="category-area" required></select></label>
+          </div>
+          <p id="category-error" class="form-error" role="alert" hidden></p>
+          <div class="form-actions"><button class="action" type="submit">Criar categoria</button></div>
+        </form>
+
+        <div id="category-list" class="admin-list"></div>
+      </section>
+
+      <section id="users-panel" role="tabpanel" aria-labelledby="tab-users" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Usuários e administradores</h2>
+            <p>Pessoas cadastradas no site. Você pode dar ou remover a função de administrador das outras contas.</p>
+          </div>
+        </div>
+        <div id="user-list" class="admin-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
