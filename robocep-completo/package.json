@@ -1,0 +1,24 @@
+{
+  "name": "robocep",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Central de recursos ROBOCEP com cadastro, login, pedidos e painel administrativo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "helmet": "^7.1.0",
+    "uuid": "^9.0.1"
+  }
+}
